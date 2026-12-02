@@ -1,0 +1,13 @@
+
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
+if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',open?'true':'false');toggle.textContent=open?'✕':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}))}
+const revealEls=document.querySelectorAll('.reveal');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});revealEls.forEach(el=>io.observe(el))}else revealEls.forEach(el=>el.classList.add('visible'));
+const filterBtns=document.querySelectorAll('.filter-btn'),projectCards=document.querySelectorAll('.project-card[data-category]');
+filterBtns.forEach(btn=>btn.addEventListener('click',()=>{filterBtns.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;projectCards.forEach(card=>card.classList.toggle('hidden',f!=='all'&&card.dataset.category!==f))}));
+document.querySelectorAll('.faq button').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq');item.classList.toggle('open');btn.setAttribute('aria-expanded',item.classList.contains('open')?'true':'false');const plus=btn.querySelector('.plus');if(plus)plus.textContent=item.classList.contains('open')?'−':'+'}));
+const topBtn=document.querySelector('.backtop');if(topBtn){window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>500));topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))}
+const form=document.querySelector('#enquiryForm');if(form){form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const msg=`Hello RAIKO team, I would like to enquire about a solar project.%0AName: ${encodeURIComponent(d.get('name'))}%0APhone: ${encodeURIComponent(d.get('phone'))}%0AEmail: ${encodeURIComponent(d.get('email')||'Not provided')}%0AService: ${encodeURIComponent(d.get('service'))}%0AProject details: ${encodeURIComponent(d.get('message')||'Please contact me.')}`;window.open(`https://wa.me/919100136705?text=${msg}`,'_blank','noopener')})}
+const year=document.querySelectorAll('[data-year]');year.forEach(el=>el.textContent=new Date().getFullYear());
+
+const serviceSelect=document.querySelector('#service');if(serviceSelect){const requested=new URLSearchParams(location.search).get('service');if(requested){const opt=[...serviceSelect.options].find(o=>o.text.toLowerCase()===requested.toLowerCase());if(opt)serviceSelect.value=opt.value}}

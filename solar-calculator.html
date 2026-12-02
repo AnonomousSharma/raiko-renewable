@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Advanced solar savings, subsidy and return on investment calculator.">
+<title>Solar Calculator | Raiko Renewable Energy Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102c3a;--navy2:#173d4e;--green:#6d9b48;--green2:#eaf2e4;--lime:#b8d78c;--ink:#1d2a30;--muted:#6c7b80;--line:#e1e8e8;--bg:#f4f7f6;--white:#fff;--amber:#d9a441;--shadow:0 18px 50px rgba(18,48,59,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:14px;line-height:1.55}button,input,select{font:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{background:var(--navy);color:#fff;padding:23px 0 68px;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:470px;height:470px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-90px;top:-260px;box-shadow:0 0 0 50px rgba(255,255,255,.025),0 0 0 100px rgba(255,255,255,.02)}.top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.08em}.brandmark{width:38px;height:38px;border:1px solid var(--lime);color:var(--lime);border-radius:10px;display:grid;place-items:center;font-size:19px}.brand small{display:block;font-size:9px;letter-spacing:.2em;color:#b9cbd0;font-weight:500;margin-top:3px}.top-tag{font-size:11px;color:#c4d3d6;letter-spacing:.1em;text-transform:uppercase}.hero{position:relative;z-index:1;padding-top:49px;max-width:720px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.19em;color:var(--green);text-transform:uppercase}.hero .eyebrow{color:var(--lime)}h1{font:800 clamp(34px,5vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;margin:13px 0 13px}.hero p{color:#c4d3d6;max-width:600px;margin:0;font-size:15px}
+main{margin-top:-32px;position:relative;z-index:2;padding-bottom:60px}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:22px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:22px 25px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font:800 17px Manrope;margin:0}.step{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.form-body{padding:24px 25px}.field{margin-bottom:20px}.field:last-child{margin-bottom:0}label,.label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#34454b}.hint{font-size:10px;color:var(--muted);font-weight:400;margin-left:4px}.segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.segmented.two{grid-template-columns:repeat(2,1fr)}.segmented button{border:1px solid var(--line);background:#fff;color:#53646a;padding:12px 9px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.segmented button.active{background:var(--green2);border-color:#9cbd7b;color:#3c642d}.input-row{display:flex;gap:9px}.input-wrap{position:relative;flex:1}.input-wrap .prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}.input-wrap input{padding-left:29px}.input-wrap .suffix{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:11px}.input-wrap.has-suffix input{padding-right:55px}input,select{width:100%;height:45px;border:1px solid #dce4e4;border-radius:9px;background:#fff;padding:0 13px;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(109,155,72,.12)}input[type=range]{padding:0;height:6px;accent-color:var(--green);border:0;box-shadow:none}.range-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-top:8px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}.select-wrap select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#687a7d 50%),linear-gradient(135deg,#687a7d 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px;background-repeat:no-repeat}.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.model{border:1px solid var(--line);padding:12px;border-radius:10px;cursor:pointer;background:#fff;text-align:left}.model.active{border-color:var(--green);background:var(--green2)}.model strong{display:block;font-size:12px}.model small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.calc-btn{border:0;border-radius:10px;background:var(--green);color:white;width:100%;height:49px;font-weight:800;cursor:pointer;letter-spacing:.02em;box-shadow:0 8px 18px rgba(109,155,72,.22)}.calc-btn:hover{background:#5d893b}.reset{border:0;background:none;color:var(--muted);font-size:11px;cursor:pointer;text-decoration:underline}
+.results{position:sticky;top:18px}.result-hero{background:linear-gradient(135deg,var(--navy),#1b4857);color:#fff;padding:24px 25px}.result-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#b9ccd0;letter-spacing:.13em;text-transform:uppercase}.result-top b{color:var(--lime);font-weight:700}.system-size{display:flex;align-items:baseline;gap:8px;margin:12px 0 2px}.system-size strong{font:800 48px Manrope;letter-spacing:-.06em}.system-size span{color:#d2e0e2;font-size:14px}.model-name{font-size:12px;color:#c5d5d8}.result-rows{padding:7px 25px 17px}.result-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}.result-row span{color:var(--muted)}.result-row strong{text-align:right;font-size:13px}.result-row.subsidy strong{color:#4c8b3d}.result-row.total{border:0;padding-top:18px}.result-row.total strong{font-size:19px;color:var(--navy)}.savings-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 25px 20px}.saving{background:#f2f7ee;border-radius:10px;padding:14px}.saving small{display:block;color:#61735d;font-size:10px}.saving strong{display:block;color:#315b2a;font:800 19px Manrope;margin-top:3px}.saving.dark{background:#edf3f5}.saving.dark small{color:#60757c}.saving.dark strong{color:var(--navy)}.roi-box{margin:0 25px 22px;background:#fff8e9;border:1px solid #f2e3bd;border-radius:11px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.roi-box small{font-size:10px;color:#80652f}.roi-box strong{font:800 23px Manrope;color:#89651d}.disclaimer{padding:0 25px 22px;color:#899699;font-size:9px;line-height:1.6}
+.more{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.subpanel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow)}.subpanel h3{font:800 15px Manrope;margin:0 0 16px}.metric-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#f6f8f7;padding:13px;border-radius:9px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;font:800 17px Manrope;margin-top:4px}.chart-wrap{height:170px;display:flex;align-items:end;gap:8px;border-bottom:1px solid var(--line);padding:8px 4px 0}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}.bar{width:100%;max-width:42px;background:linear-gradient(180deg,#a8ce7e,#6d9b48);border-radius:5px 5px 0 0;min-height:3px}.bar-col small{font-size:9px;color:var(--muted)}.chart-legend{font-size:10px;color:var(--muted);margin-top:10px}
+
+footer{padding:22px 0 32px;color:#839194;font-size:10px}.footer-line{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.results{position:static}.more{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}header{padding-bottom:55px}.top-tag{display:none}.hero{padding-top:37px}.hero p{font-size:13px}.layout{gap:14px}.panel-head,.form-body{padding-left:17px;padding-right:17px}.panel-head h2{font-size:15px}.segmented{gap:5px}.segmented button{font-size:10px;padding:11px 5px}.two-col{gap:9px}.model-grid{grid-template-columns:1fr 1fr}.result-hero{padding:21px}.result-rows{padding-left:20px;padding-right:20px}.savings-cards{padding-left:20px;padding-right:20px}.roi-box{margin-left:20px;margin-right:20px}.disclaimer{padding-left:20px;padding-right:20px}.more{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr 1fr}.footer-line{flex-direction:column}.metric strong{font-size:15px}}
+@media print{header{padding-bottom:35px}main{margin-top:0}.form-panel,footer,.calc-btn,.reset{display:none!important}.layout{display:block}.results{position:static}.more{break-inside:avoid}.panel,.subpanel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="brand"><a href="index.html" aria-label="Back to Raiko website"><img src="assets/images/raiko-logo.webp" alt="Raiko Renewable Energy Systems" style="width:220px;max-height:70px;object-fit:contain;background:#fff;border-radius:8px;padding:7px"></a></div><div class="top-tag"><a href="index.html" style="color:#d8e8e9;text-decoration:none">← Back to Raiko website</a></div></div>
+    <div class="hero"><div class="eyebrow">PLAN YOUR SOLAR INVESTMENT</div><h1>Power your home.<br>Save with solar.</h1><p>Estimate your solar system size, central government subsidy, installation cost and long-term returns for projects in Telangana.</p></div>
+  </div>
+</header>
+<main class="wrap">
+<div class="layout">
+<section class="panel form-panel">
+  <div class="panel-head"><h2>Get your solar estimate</h2><span class="step">YOUR DETAILS</span></div>
+  <div class="form-body">
+    <div class="field"><span class="label">Installation type</span><div class="segmented two" id="category"><button class="active" data-value="residential">Residential</button><button data-value="commercial">Commercial</button></div></div>
+    <div class="field"><span class="label">Choose calculation method</span><div class="segmented two" id="method">
+      <button class="active" data-value="bill">By electricity bill</button><button data-value="model">Select solar model</button>
+    </div></div>
+    <div class="field two-col">
+      <div><label for="state">Installation state</label><input id="state" type="text" value="Telangana" readonly aria-readonly="true"></div>
+      <div><label for="tariff">Average electricity rate</label><div class="input-wrap has-suffix"><input id="tariff" type="number" min="0" step=".1" value="7"><span class="suffix">₹ / kWh</span></div></div>
+    </div>
+    <div id="billInputs">
+      <div class="field"><label for="bill">Your average monthly electricity bill</label><div class="input-wrap"><span class="prefix">₹</span><input id="bill" type="number" min="0" step="100" value="5000"></div></div>
+      <div class="field"><label for="units">Monthly electricity consumption <span class="hint">Optional — used when supplied</span></label><div class="input-wrap has-suffix"><input id="units" type="number" min="0" step="10" placeholder="e.g. 600"><span class="suffix">kWh / month</span></div></div>
+    </div>
+    <div id="modelInputs" hidden>
+      <div class="field"><span class="label">Choose a solar model</span><div class="model-grid" id="models">
+        <button class="model active" data-kw="3"><strong>3 kW Home</strong><small>Entry system</small></button><button class="model" data-kw="5"><strong>5 kW Home</strong><small>Popular choice</small></button><button class="model" data-kw="10"><strong>10 kW Plus</strong><small>Higher usage</small></button>
+      </div></div>
+      <div class="field"><label for="customKw">Or enter custom system size</label><div class="input-wrap has-suffix"><input id="customKw" type="number" min=".5" max="10000" step=".1" value="3"><span class="suffix">kW</span></div></div>
+    </div>
+
+    <div class="field"><label for="offset">How much of your usage should solar cover?</label><input id="offset" type="range" min="50" max="100" step="5" value="90"><div class="range-line"><span>50% of usage</span><strong id="offsetValue">90%</strong><span>100%</span></div></div>
+    <button class="calc-btn" id="calculate">Calculate my solar savings&nbsp; →</button>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="reset" id="reset">Reset inputs</button></div>
+  </div>
+</section>
+
+<section class="panel results" aria-live="polite">
+  <div class="result-hero"><div class="result-top"><span>YOUR RAIKO SOLAR ESTIMATE</span><b>LIVE ESTIMATE</b></div><div class="system-size"><strong id="outKw">5.4</strong><span>kW system</span></div><div class="model-name" id="outModel">Recommended system · RADIA 5 P (illustrative model)</div></div>
+  <div class="result-rows">
+    <div class="result-row"><span>Estimated installation cost</span><strong id="outPrice">₹3,47,258</strong></div>
+    <div class="result-row subsidy"><span>Central government subsidy</span><strong id="outSubsidy">− ₹78,000</strong></div>
+    <div class="result-row total"><span>Estimated cost after subsidy</span><strong id="outNet">₹2,69,258</strong></div>
+  </div>
+  <div class="savings-cards">
+    <div class="saving"><small>Monthly bill savings</small><strong id="outMonthly">₹4,212</strong></div>
+    <div class="saving dark"><small>Annual savings (year 1)</small><strong id="outAnnual">₹50,544</strong></div>
+    <div class="saving"><small>25-year gross savings</small><strong id="outLifetime">₹12,63,600</strong></div>
+    <div class="saving dark"><small>25-year net benefit*</small><strong id="outBenefit">₹8,90,000</strong></div>
+  </div>
+  <div class="roi-box"><div><small>ESTIMATED SIMPLE PAYBACK</small><div style="font-size:10px;color:#8a7a55">Based on year-one savings</div></div><strong id="outPayback">5.3 years</strong></div>
+  <div class="disclaimer">*Indicative estimate only. Final price, generation, savings and subsidy depend on site conditions, DISCOM approval and government eligibility.</div>
+</section>
+</div>
+
+<div class="more">
+  <section class="subpanel"><h3>Investment snapshot</h3><div class="metric-list">
+    <div class="metric"><small>Estimated generation / month</small><strong id="outGeneration">648 kWh</strong></div>
+    <div class="metric"><small>Estimated CO₂ avoided / year</small><strong id="outCarbon">5.9 tonnes</strong></div>
+    <div class="metric"><small>25-year maintenance cost</small><strong id="outOm">₹45,000</strong></div>
+    <div class="metric"><small>Estimated ROI over 25 years</small><strong id="outRoi">331%</strong></div>
+  </div></section>
+  <section class="subpanel"><h3>Illustrative cumulative savings</h3><div class="chart-wrap" id="chart"></div><div class="chart-legend">Cumulative electricity bill savings over time, before maintenance and discounting.</div></section>
+</div>
+
+
+</main>
+<footer><div class="wrap footer-line"><span>RAIKO SOLAR · Raiko solar estimate</span><span>RAIKO RENEWABLE ENERGY SYSTEMS · TELANGANA</span></div></footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Math.max(0,n||0));
+  const val = id => Math.max(0,Number($(id).value)||0);
+
+  // Raiko business assumptions. Update these constants in the code when your approved price list changes.
+  const PRICE_PER_KW = 64000;
+  const DAILY_GENERATION_PER_KW = 4;
+  const SELF_CONSUMPTION = 0.90;
+  const CENTRAL_FIRST_2KW = 30000;
+  const CENTRAL_NEXT_1KW = 18000;
+  const CENTRAL_SUBSIDY_LIMIT = 78000;
+  const PANEL_DEGRADATION = 0.005;
+  const TARIFF_ESCALATION = 0.04;
+  const ANNUAL_MAINTENANCE = 0.005;
+  const PROJECT_YEARS = 25;
+
+  let category = 'residential';
+  let method = 'bill';
+  let selectedModel = 3;
+
+  function setActive(group,value) {
+    $(group).querySelectorAll('button').forEach(button =>
+      button.classList.toggle('active',button.dataset.value===value)
+    );
+  }
+
+  function centralSubsidy(kw) {
+    if (category !== 'residential') return 0;
+    const eligibleKw = Math.min(kw,3);
+    const amount = Math.min(eligibleKw,2)*CENTRAL_FIRST_2KW
+      + Math.max(0,Math.min(eligibleKw-2,1))*CENTRAL_NEXT_1KW;
+    return Math.min(CENTRAL_SUBSIDY_LIMIT,amount);
+  }
+
+  function drawChart(yearlySavings) {
+    const years=[1,5,10,15,20,25].filter(year=>year<=yearlySavings.length);
+    const values=years.map(year=>yearlySavings[year-1]);
+    const max=Math.max(...values,1);
+    $('chart').innerHTML=years.map((year,index)=>
+      `<div class="bar-col"><div class="bar" title="${fmt(values[index])}" style="height:${Math.max(3,values[index]/max*100)}%"></div><small>${year}Y</small></div>`
+    ).join('');
+  }
+
+  function calculate() {
+    const tariff=val('tariff')||7;
+    const bill=val('bill');
+    const units=val('units');
+    const monthlyConsumption=units>0?units:(bill>0?bill/tariff:0);
+    const requiredSolarUnits=monthlyConsumption*(val('offset')/100);
+
+    let kw=method==='model'?(val('customKw')||selectedModel):
+      requiredSolarUnits/(DAILY_GENERATION_PER_KW*30*SELF_CONSUMPTION);
+    kw=Math.max(.5,Math.min(1000,kw));
+
+    const monthlyGeneration=kw*DAILY_GENERATION_PER_KW*30;
+    const solarUsed=Math.min(monthlyGeneration*SELF_CONSUMPTION,monthlyConsumption);
+    const monthlySavings=solarUsed*tariff;
+    const installationCost=kw*PRICE_PER_KW;
+    const subsidy=centralSubsidy(kw);
+    const netCost=Math.max(0,installationCost-subsidy);
+    const annualSavings=monthlySavings*12;
+
+    let lifetimeSavings=0,totalMaintenance=0,yearlyCumulative=[];
+    for(let year=1;year<=PROJECT_YEARS;year++) {
+      const savings=annualSavings*Math.pow(1-PANEL_DEGRADATION,year-1)
+        *Math.pow(1+TARIFF_ESCALATION,year-1);
+      lifetimeSavings+=savings;
+      totalMaintenance+=installationCost*ANNUAL_MAINTENANCE;
+      yearlyCumulative.push(lifetimeSavings);
+    }
+
+    const netBenefit=lifetimeSavings-totalMaintenance-netCost;
+    const roi=netCost>0?(netBenefit/netCost)*100:0;
+    let recovered=0,payback=null;
+    for(let year=0;year<PROJECT_YEARS;year++) {
+      const yearlyNet=annualSavings*Math.pow(1-PANEL_DEGRADATION,year)
+        *Math.pow(1+TARIFF_ESCALATION,year)-installationCost*ANNUAL_MAINTENANCE;
+      const previous=recovered;
+      recovered+=yearlyNet;
+      if(recovered>=netCost) {
+        payback=year+(netCost-previous)/(yearlyNet||1);
+        break;
+      }
+    }
+
+    $('outKw').textContent=kw.toFixed(1);
+    $('outModel').textContent=(category==='residential'?'Residential':'Commercial')+' solar estimate · Telangana';
+    $('outPrice').textContent=fmt(installationCost);
+    $('outSubsidy').textContent='− '+fmt(subsidy);
+    $('outNet').textContent=fmt(netCost);
+    $('outMonthly').textContent=fmt(monthlySavings);
+    $('outAnnual').textContent=fmt(annualSavings);
+    $('outLifetime').textContent=fmt(lifetimeSavings);
+    $('outBenefit').textContent=fmt(netBenefit);
+    $('outPayback').textContent=payback===null?'Beyond 25 years':payback.toFixed(1)+' years';
+    $('outGeneration').textContent=Math.round(monthlyGeneration).toLocaleString('en-IN')+' kWh';
+    $('outCarbon').textContent=(monthlyGeneration*12*.82/1000).toFixed(1)+' tonnes';
+    $('outOm').textContent=fmt(totalMaintenance);
+    $('outRoi').textContent=roi.toFixed(0)+'%';
+    drawChart(yearlyCumulative);
+  }
+
+  $('category').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-value]');
+    if(!button)return;
+    category=button.dataset.value;
+    setActive('category',category);
+    calculate();
+  });
+
+  $('method').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-value]');
+    if(!button)return;
+    method=button.dataset.value;
+    $('billInputs').hidden=method!=='bill';
+    $('modelInputs').hidden=method!=='model';
+    setActive('method',method);
+    calculate();
+  });
+
+  $('models').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-kw]');
+    if(!button)return;
+    selectedModel=Number(button.dataset.kw);
+    $('customKw').value=selectedModel;
+    $('models').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));
+    calculate();
+  });
+
+  $('customKw').addEventListener('input',calculate);
+  $('offset').addEventListener('input',()=>{
+    $('offsetValue').textContent=$('offset').value+'%';
+    calculate();
+  });
+  ['tariff','bill','units'].forEach(id=>$(id).addEventListener('input',calculate));
+  $('calculate').addEventListener('click',calculate);
+
+  $('reset').addEventListener('click',()=>{
+    category='residential';method='bill';selectedModel=3;
+    setActive('category',category);setActive('method',method);
+    $('billInputs').hidden=false;$('modelInputs').hidden=true;
+    $('state').value='Telangana';$('tariff').value=7;$('bill').value=5000;
+    $('units').value='';$('offset').value=90;$('offsetValue').textContent='90%';
+    $('customKw').value=3;
+    $('models').querySelectorAll('button').forEach((button,index)=>button.classList.toggle('active',index===0));
+    calculate();
+  });
+
+  calculate();
+})();
+</script>
+</body>
+</html>
